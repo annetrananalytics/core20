@@ -1,4 +1,4 @@
-{
+(() => { // a real function scope: names such as open must not replace the browser's own
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
 const app = $('#app'), esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]);
 const mem = {get: k => { try { return JSON.parse(localStorage.getItem('c20-' + k)); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem('c20-' + k, JSON.stringify(v)); } catch {} }};
@@ -298,4 +298,4 @@ function route() {
   const v = PAGES[h] ? h : 'today', moved = view !== v; view = v; R = null; document.body.classList.remove('play'); PAGES[v](); chrome(); if (moved) scrollTo(0, 0);
 }
 addEventListener('hashchange', route); route();
-}
+})();
